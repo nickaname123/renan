@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Habbo Gestao Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <p class="eyebrow">Habbo Hotel</p>
+        <h1>Gestao Pro</h1>
+        <p class="sidebar-copy">Controle compras, vendas, estoque, financas e indicadores em C e BRL.</p>
+      </div>
+
+      <section class="panel account-panel">
+        <div class="panel-title-row">
+          <div>
+            <p class="section-label">Sessao</p>
+            <h2>Multiplos logins</h2>
+          </div>
+          <span class="status-dot" id="sessionStatus">Offline</span>
+        </div>
+
+        <form id="loginForm" class="stack-form">
+          <label>
+            Login
+            <input type="text" id="loginName" placeholder="Ex.: Loja Central" required>
+          </label>
+          <label>
+            Responsavel
+            <input type="text" id="ownerName" placeholder="Ex.: Renan" required>
+          </label>
+          <button type="submit" class="btn btn-primary">Entrar / Criar acesso</button>
+        </form>
+
+        <div class="account-list-wrap">
+          <div class="panel-title-row compact">
+            <p class="section-label">Contas salvas</p>
+            <button id="clearDemo" type="button" class="btn btn-ghost">Limpar dados</button>
+          </div>
+          <div id="accountList" class="account-list"></div>
+        </div>
+      </section>
+
+      <nav class="nav-tabs" id="navTabs"></nav>
+    </aside>
+
+    <main class="content">
+      <header class="hero">
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰ Menu</button>
+        <div>
+          <p class="eyebrow">Painel executivo</p>
+          <h2 id="heroTitle">Operacao Habbo orientada por dados</h2>
+          <p id="heroSubtitle">Acompanhe margens, giro, fluxo e decisoes por conta.</p>
+        </div>
+        <div class="hero-side">
+          <form id="periodForm" class="period-form panel">
+            <div>
+              <p class="section-label">Periodo</p>
+              <div class="period-chips" id="periodChips" role="tablist">
+                <button type="button" class="chip" data-preset="today">Hoje</button>
+                <button type="button" class="chip" data-preset="7d">7 dias</button>
+                <button type="button" class="chip active" data-preset="30d">30 dias</button>
+                <button type="button" class="chip" data-preset="90d">90 dias</button>
+                <button type="button" class="chip" data-preset="custom">Personalizado</button>
+              </div>
+              <select id="periodPreset" name="preset" hidden>
+                <option value="today">Hoje</option>
+                <option value="7d">7 dias</option>
+                <option value="30d" selected>30 dias</option>
+                <option value="90d">90 dias</option>
+                <option value="custom">Personalizado</option>
+              </select>
+            </div>
+            <label>
+              Inicio
+              <input type="date" id="periodStart" name="start">
+            </label>
+            <label>
+              Fim
+              <input type="date" id="periodEnd" name="end">
+            </label>
+          </form>
+          <div class="hero-badge">
+            <span>Cotacao</span>
+            <strong>1c = R$ 0,16</strong>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active"></section>
+      <section id="estoqueView" class="view"></section>
+      <section id="comprasView" class="view"></section>
+      <section id="vendasView" class="view"></section>
+      <section id="financeiroView" class="view"></section>
+      <section id="relatoriosView" class="view"></section>
+    </main>
+  </div>
+
+  <template id="emptyStateTemplate">
+    <div class="empty-state panel">
+      <p class="section-label">Sem login ativo</p>
+      <h3>Crie ou selecione uma conta para liberar os modulos</h3>
+      <p>O sistema salva os dados por login no navegador. Cada operacao mantem seus proprios indicadores.</p>
+    </div>
+  </template>
+
+  <div id="toastStack" aria-live="polite" aria-atomic="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
