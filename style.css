@@ -47,12 +47,18 @@ select {
 
 .sidebar {
   padding: 28px;
-  background: rgba(76, 52, 26, 0.92);
+  background: linear-gradient(180deg, rgba(76, 52, 26, 0.98) 0%, rgba(56, 38, 18, 0.96) 100%);
   color: #fff7ef;
   display: flex;
   flex-direction: column;
   gap: 22px;
   border-right: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.sidebar-header {
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sidebar h1,
@@ -133,19 +139,24 @@ select {
   background: #ffffff;
   padding: 12px 14px;
   color: var(--text);
-  font-weight: 500;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
 input:focus,
 select:focus {
   outline: none;
   border-color: var(--accent-2);
-  box-shadow: 0 0 0 3px rgba(29, 107, 102, 0.15);
+  border-width: 3px;
+  box-shadow: 0 0 0 4px rgba(29, 107, 102, 0.18), 0 4px 12px rgba(29, 107, 102, 0.1);
+  transform: translateY(-1px);
 }
 
 input::placeholder {
-  color: rgba(115, 97, 74, 0.6);
+  color: rgba(115, 97, 74, 0.5);
+  font-weight: 400;
 }
 
 .account-panel input,
@@ -213,6 +224,68 @@ input::placeholder {
   margin-top: 8px;
 }
 
+/* Navigation Menu - New Modern Design */
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  padding-top: 10px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 247, 239, 0.85);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(216, 162, 40, 0.25), rgba(191, 91, 44, 0.22));
+  border-color: rgba(216, 162, 40, 0.4);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(216, 162, 40, 0.15);
+}
+
+.nav-icon {
+  font-size: 1.3rem;
+  width: 28px;
+  text-align: center;
+}
+
+.nav-label {
+  flex: 1;
+}
+
+.sidebar-footer {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: auto;
+}
+
+.version-info {
+  font-size: 0.75rem;
+  color: rgba(255, 247, 239, 0.5);
+  text-align: center;
+  margin: 0;
+}
+
+/* Old nav-tabs styles - kept for compatibility */
 .nav-tabs {
   display: grid;
   gap: 10px;
@@ -239,6 +312,87 @@ input::placeholder {
   align-content: start;
 }
 
+/* Top Bar - New Modern Header */
+.top-bar {
+  background:
+    radial-gradient(circle at top right, rgba(216, 162, 40, 0.24), transparent 28%),
+    linear-gradient(135deg, rgba(255, 250, 244, 0.95), rgba(246, 235, 220, 0.92));
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--shadow);
+  margin-bottom: 10px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.breadcrumb-home {
+  font-size: 1.1rem;
+}
+
+.breadcrumb-separator {
+  opacity: 0.5;
+}
+
+.breadcrumb-current {
+  font-weight: 600;
+  color: var(--text);
+  text-transform: capitalize;
+}
+
+.top-bar-actions {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.exchange-rate {
+  min-width: 180px;
+}
+
+/* Period Bar - Separate Section */
+.period-bar {
+  padding: 18px 22px;
+  margin-bottom: 8px;
+}
+
+.period-selector {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.date-inputs {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.date-inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.date-inputs input {
+  min-width: 150px;
+}
+
+/* Old Hero styles - kept for compatibility */
 .hero {
   background:
     radial-gradient(circle at top right, rgba(216, 162, 40, 0.24), transparent 28%),
@@ -296,11 +450,23 @@ input::placeholder {
 
 .view {
   display: none;
+  animation: fadeIn 0.25s ease-out;
 }
 
 .view.active {
   display: grid;
   gap: 20px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .grid {
@@ -782,10 +948,18 @@ tbody tr.row-warning  td { box-shadow: inset 3px 0 0 var(--accent-3); }
   background: var(--panel-strong);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   cursor: pointer;
   font-weight: 600;
+  color: var(--text);
+  transition: all 0.2s ease;
 }
+
+.mobile-toggle:hover {
+  background: rgba(29, 107, 102, 0.08);
+  border-color: var(--accent-2);
+}
+
 @media (max-width: 900px) {
   .app-shell { grid-template-columns: 1fr; }
   .sidebar {
@@ -800,6 +974,7 @@ tbody tr.row-warning  td { box-shadow: inset 3px 0 0 var(--accent-3); }
   }
   .sidebar.open { transform: translateX(0); box-shadow: 24px 0 60px rgba(0,0,0,0.3); }
   .mobile-toggle { display: inline-flex; align-items: center; gap: 8px; }
+  .top-bar { flex-wrap: wrap; }
   .hero { flex-direction: column; align-items: flex-start; gap: 16px; }
   .hero-side { width: 100%; }
   .grid.two, .split { grid-template-columns: 1fr !important; }

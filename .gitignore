@@ -1,57 +1,54 @@
 ```gitignore
+# Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
+*.class
+*.exe
+*.dll
+*.so
+*.a
+*.out
+
 # Dependencies
 node_modules/
-
-# Logs and temp files
-*.log
-*.tmp
-
-# Environment
+venv/
+.venv/
 .env
 .env.local
-*.env.*
+.env.*
 
-# Editors
-.vscode/
-
-# Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-
-# Build outputs
+# Build directories
 dist/
 build/
-*.min.js
-*.min.css
-
-# OS generated files
-.DS_Store
-Thumbs.db
-
-# Coverage reports
-coverage/
-htmlcov/
-*.coverage
-
-# IDE
-.idea/
-
-# Temporary files
+target/
+*.log
+*.tmp
 *.swp
 *.swo
 
-# Virtual environments
-venv/
-.venv/
-.env/
+# Editors
+.vscode/
+.idea/
+
+# Coverage
+.coverage
+coverage/
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db
 
 # MyPy
 .mypy_cache/
 
 # Pytest
 .pytest_cache/
+
+# Gradle
+.gradle/
 
 # Compressed files
 *.zip
@@ -76,16 +73,4 @@ venv/
 *.tar.bz2
 *.tar.xz
 *.tar.zst
-
-# Gradle
-.gradle/
-
-# Target directories
-target/
-
-# Julia
-julia-*/
-
-# Zig
-zig*/
 ```

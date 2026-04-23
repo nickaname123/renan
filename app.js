@@ -2,12 +2,13 @@ const STORAGE_KEY = "habbo-gestao-pro-v2";
 const BRL_PER_C = 0.16;
 
 const tabs = [
-  { id: "dashboard", label: "Dashboard" },
-  { id: "estoque", label: "Estoque" },
-  { id: "compras", label: "Compras" },
-  { id: "vendas", label: "Vendas" },
-  { id: "financeiro", label: "Financeiro" },
-  { id: "relatorios", label: "Relatorios" }
+  { id: "dashboard", label: "Dashboard", icon: "📊" },
+  { id: "estoque", label: "Estoque", icon: "📦" },
+  { id: "compras", label: "Compras", icon: "🛒" },
+  { id: "vendas", label: "Vendas", icon: "💰" },
+  { id: "financeiro", label: "Financeiro", icon: "🏦" },
+  { id: "relatorios", label: "Relatorios", icon: "📈" },
+  { id: "indicadores", label: "Indicadores MBA", icon: "🎯" }
 ];
 
 const defaultState = {
@@ -56,7 +57,8 @@ const els = {
     compras: document.getElementById("comprasView"),
     vendas: document.getElementById("vendasView"),
     financeiro: document.getElementById("financeiroView"),
-    relatorios: document.getElementById("relatoriosView")
+    relatorios: document.getElementById("relatoriosView"),
+    indicadores: document.getElementById("indicadoresView")
   },
   emptyStateTemplate: document.getElementById("emptyStateTemplate")
 };
@@ -222,19 +224,32 @@ function bindEvents() {
 }
 
 function buildTabs() {
-  els.navTabs.innerHTML = tabs.map((tab) => `
-    <button type="button" class="tab-btn ${tab.id === state.currentTab ? "active" : ""}" data-tab="${tab.id}">
-      ${tab.label}
+  const navMenu = document.querySelector('.nav-menu');
+  if (!navMenu) return;
+  
+  navMenu.innerHTML = tabs.map((tab) => `
+    <button type="button" class="nav-item ${tab.id === state.currentTab ? "active" : ""}" data-tab="${tab.id}">
+      <span class="nav-icon">${tab.icon}</span>
+      <span class="nav-label">${tab.label}</span>
     </button>
   `).join("");
 
-  [...els.navTabs.querySelectorAll("[data-tab]")].forEach((button) => {
+  [...navMenu.querySelectorAll("[data-tab]")].forEach((button) => {
     button.addEventListener("click", () => {
       state.currentTab = button.dataset.tab;
+      updateBreadcrumb(button.dataset.tab);
       saveState();
       render();
     });
   });
+}
+
+function updateBreadcrumb(moduleId) {
+  const breadcrumbEl = document.getElementById('currentModule');
+  if (breadcrumbEl) {
+    const tab = tabs.find(t => t.id === moduleId);
+    breadcrumbEl.textContent = tab ? tab.label : moduleId;
+  }
 }
 
 function render() {
