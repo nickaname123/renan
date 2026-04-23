@@ -11,13 +11,15 @@
 </head>
 <body>
   <div class="app-shell">
-    <aside class="sidebar">
-      <div>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
         <p class="eyebrow">Habbo Hotel</p>
         <h1>Gestao Pro</h1>
         <p class="sidebar-copy">Controle compras, vendas, estoque, financas e indicadores em C e BRL.</p>
       </div>
 
+      <!-- Account Panel -->
       <section class="panel account-panel">
         <div class="panel-title-row">
           <div>
@@ -48,36 +50,79 @@
         </div>
       </section>
 
-      <nav class="nav-tabs" id="navTabs"></nav>
+      <!-- Main Navigation Menu -->
+      <nav class="nav-menu">
+        <button type="button" class="nav-item active" data-module="dashboard">
+          <span class="nav-icon">📊</span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button type="button" class="nav-item" data-module="estoque">
+          <span class="nav-icon">📦</span>
+          <span class="nav-label">Estoque</span>
+        </button>
+        <button type="button" class="nav-item" data-module="compras">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-label">Compras</span>
+        </button>
+        <button type="button" class="nav-item" data-module="vendas">
+          <span class="nav-icon">💰</span>
+          <span class="nav-label">Vendas</span>
+        </button>
+        <button type="button" class="nav-item" data-module="financeiro">
+          <span class="nav-icon">🏦</span>
+          <span class="nav-label">Financeiro</span>
+        </button>
+        <button type="button" class="nav-item" data-module="relatorios">
+          <span class="nav-icon">📈</span>
+          <span class="nav-label">Relatorios</span>
+        </button>
+        <button type="button" class="nav-item" data-module="indicadores">
+          <span class="nav-icon">🎯</span>
+          <span class="nav-label">Indicadores MBA</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="version-info">v2.0 - Modulos Integrados</p>
+      </div>
     </aside>
 
+    <!-- Main Content Area -->
     <main class="content">
-      <header class="hero">
+      <header class="top-bar">
         <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Abrir menu">☰ Menu</button>
-        <div>
-          <p class="eyebrow">Painel executivo</p>
-          <h2 id="heroTitle">Operacao Habbo orientada por dados</h2>
-          <p id="heroSubtitle">Acompanhe margens, giro, fluxo e decisoes por conta.</p>
+        <div class="breadcrumb">
+          <span class="breadcrumb-home">🏠</span>
+          <span class="breadcrumb-separator">/</span>
+          <span class="breadcrumb-current" id="currentModule">Dashboard</span>
         </div>
-        <div class="hero-side">
-          <form id="periodForm" class="period-form panel">
-            <div>
-              <p class="section-label">Periodo</p>
-              <div class="period-chips" id="periodChips" role="tablist">
-                <button type="button" class="chip" data-preset="today">Hoje</button>
-                <button type="button" class="chip" data-preset="7d">7 dias</button>
-                <button type="button" class="chip active" data-preset="30d">30 dias</button>
-                <button type="button" class="chip" data-preset="90d">90 dias</button>
-                <button type="button" class="chip" data-preset="custom">Personalizado</button>
-              </div>
-              <select id="periodPreset" name="preset" hidden>
-                <option value="today">Hoje</option>
-                <option value="7d">7 dias</option>
-                <option value="30d" selected>30 dias</option>
-                <option value="90d">90 dias</option>
-                <option value="custom">Personalizado</option>
-              </select>
-            </div>
+        <div class="top-bar-actions">
+          <div class="hero-badge exchange-rate">
+            <span>Cotacao</span>
+            <strong>1c = R$ 0,16</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- Period Selector Bar -->
+      <section class="period-bar panel">
+        <p class="section-label">Periodo de Analise</p>
+        <div class="period-selector">
+          <div class="period-chips" id="periodChips" role="tablist">
+            <button type="button" class="chip" data-preset="today">Hoje</button>
+            <button type="button" class="chip" data-preset="7d">7 dias</button>
+            <button type="button" class="chip active" data-preset="30d">30 dias</button>
+            <button type="button" class="chip" data-preset="90d">90 dias</button>
+            <button type="button" class="chip" data-preset="custom">Personalizado</button>
+          </div>
+          <select id="periodPreset" name="preset" hidden>
+            <option value="today">Hoje</option>
+            <option value="7d">7 dias</option>
+            <option value="30d" selected>30 dias</option>
+            <option value="90d">90 dias</option>
+            <option value="custom">Personalizado</option>
+          </select>
+          <div class="date-inputs" id="dateInputs">
             <label>
               Inicio
               <input type="date" id="periodStart" name="start">
@@ -86,20 +131,18 @@
               Fim
               <input type="date" id="periodEnd" name="end">
             </label>
-          </form>
-          <div class="hero-badge">
-            <span>Cotacao</span>
-            <strong>1c = R$ 0,16</strong>
           </div>
         </div>
-      </header>
+      </section>
 
-      <section id="dashboardView" class="view active"></section>
-      <section id="estoqueView" class="view"></section>
-      <section id="comprasView" class="view"></section>
-      <section id="vendasView" class="view"></section>
-      <section id="financeiroView" class="view"></section>
-      <section id="relatoriosView" class="view"></section>
+      <!-- Module Views -->
+      <section id="dashboardView" class="view active" data-module="dashboard"></section>
+      <section id="estoqueView" class="view" data-module="estoque"></section>
+      <section id="comprasView" class="view" data-module="compras"></section>
+      <section id="vendasView" class="view" data-module="vendas"></section>
+      <section id="financeiroView" class="view" data-module="financeiro"></section>
+      <section id="relatoriosView" class="view" data-module="relatorios"></section>
+      <section id="indicadoresView" class="view" data-module="indicadores"></section>
     </main>
   </div>
 
