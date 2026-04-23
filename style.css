@@ -129,15 +129,35 @@ input,
 select {
   width: 100%;
   border-radius: 12px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(98, 75, 42, 0.35);
+  background: #ffffff;
   padding: 12px 14px;
   color: var(--text);
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 0 3px rgba(29, 107, 102, 0.15);
+}
+
+input::placeholder {
+  color: rgba(115, 97, 74, 0.6);
 }
 
 .account-panel input,
 .account-panel select {
-  background: rgba(255, 255, 255, 0.88);
+  background: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.account-panel input:focus,
+.account-panel select:focus {
+  border-color: var(--accent-3);
+  box-shadow: 0 0 0 3px rgba(216, 162, 40, 0.25);
 }
 
 .btn {

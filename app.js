@@ -331,6 +331,14 @@ function renderDashboard(account, metrics) {
       ${kpiCard("Margem media", `${metrics.marginPct.toFixed(1)}%` + dMargin, `${metrics.sellThroughPct.toFixed(1)}% giro` + sparkRev, "Margem e giro do estoque")}
     </div>
 
+    <!-- KPIs MBA -->
+    <div class="grid kpis">
+      ${kpiCard("ROI", `${metrics.roiPct.toFixed(1)}%`, `Retorno sobre investimento`, "Lucro / Investimento total")}
+      ${kpiCard("Giro de Estoque", `${metrics.inventoryTurnover.toFixed(2)}x`, `Dias: ${isFinite(metrics.daysInventory) ? metrics.daysInventory.toFixed(0) : '∞'}`, "Quantas vezes o estoque renovou")}
+      ${kpiCard("Ponto de Equilíbrio", formatCurrencyC(metrics.breakEvenC), `Margem contrib.: ${metrics.contributionMarginPct.toFixed(1)}%`, "Receita mínima para cobrir custos")}
+      ${kpiCard("Liquidez Corrente", `${metrics.currentRatio.toFixed(2)}x`, `Ativo Circulante / Passivo`, isFinite(metrics.currentRatio) && metrics.currentRatio >= 1 ? "Saudável" : "Atenção")}
+    </div>
+
     <div class="grid two">
       <article class="chart-card panel">
         <div class="card-head">
@@ -352,6 +360,56 @@ function renderDashboard(account, metrics) {
           <span class="pill warn">Leitura rapida</span>
         </div>
         <div class="chart-shell">${donutChart(financeMix)}</div>
+      </article>
+    </div>
+
+    <!-- Análise MBA Avançada -->
+    <div class="grid two">
+      <article class="panel module-card">
+        <div class="card-head">
+          <div>
+            <p class="section-label">Indicadores Financeiros</p>
+            <h3>EBITDA e Custos</h3>
+          </div>
+          <span class="pill">Avançado</span>
+        </div>
+        <div class="quick-stats">
+          ${metricCard("EBITDA", formatCurrencyC(metrics.ebitdaC), `Equivale a ${formatBrl(cToBrl(metrics.ebitdaC))}`)}
+          ${metricCard("Custo Oportunidade (mês)", formatCurrencyC(metrics.opportunityCostMonthly), "2% do estoque parado")}
+          ${metricCard("Custo Oportunidade (dia)", formatCurrencyC(metrics.opportunityCostDaily), "Impacto diário do estoque")}
+          ${metricCard("Concentração Top 3", `${metrics.top3ConcentrationPct.toFixed(1)}%`, "Dependência dos principais itens")}
+        </div>
+      </article>
+
+      <article class="panel module-card">
+        <div class="card-head">
+          <div>
+            <p class="section-label">Ticket Médio por Categoria</p>
+            <h3>Análise de Segmentos</h3>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Ticket Médio (C)</th>
+                <th>Ticket Médio (BRL)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${metrics.avgTicketByCategory.length > 0 
+                ? metrics.avgTicketByCategory.map(cat => `
+                  <tr>
+                    <td>${cat.category}</td>
+                    <td>${formatCurrencyC(cat.avgTicket)}</td>
+                    <td>${formatBrl(cToBrl(cat.avgTicket))}</td>
+                  </tr>`).join("")
+                : '<tr><td colspan="3" class="muted">Sem dados de categorias</td></tr>'
+              }
+            </tbody>
+          </table>
+        </div>
       </article>
     </div>
 
@@ -1394,6 +1452,45 @@ function computeMetrics(account, scopedAccount = account) {
   const markupPct = weightedPurchaseUnitC ? ((weightedSaleUnitC - weightedPurchaseUnitC) / weightedPurchaseUnitC) * 100 : 0;
   const sellThroughPct = purchasedUnits ? (soldUnits / purchasedUnits) * 100 : 0;
 
+  // ===== MÉTRICAS DE NÍVEL MBA =====
+  // ROI (Return on Investment) - Retorno sobre investimento
+  const totalInvestmentC = purchaseCostC + expensesC;
+  const roiPct = totalInvestmentC ? ((operationalProfitC / totalInvestmentC) * 100) : 0;
+
+  // Giro de Estoque (Inventory Turnover)
+  const avgInventoryAtCost = inventoryValueC;
+  const inventoryTurnover = avgInventoryAtCost ? (purchaseCostC / avgInventoryAtCost) : 0;
+
+  // Dias de Estoque Disponível (Days Sales of Inventory)
+  const daysInventory = inventoryTurnover ? (365 / inventoryTurnover) : Infinity;
+
+  // Ponto de Equilíbrio (Break-even em C)
+  const contributionMarginPct = revenueC ? (((revenueC - purchaseCostC) / revenueC) * 100) : 0;
+  const breakEvenC = contributionMarginPct ? (expensesC / (contributionMarginPct / 100)) : 0;
+
+  // Custo de Oportunidade do Estoque (2% ao mês referência)
+  const opportunityCostMonthly = inventoryValueC * 0.02;
+  const opportunityCostDaily = opportunityCostMonthly / 30;
+
+  // EBITDA simplificado (Lucro antes de juros, impostos, depreciação)
+  const ebitdaC = operationalProfitC;
+
+  // Liquidez Corrente (Ativo Circulante / Passivo Circulante)
+  const currentAssetsC = inventoryValueC + netCashC;
+  const currentLiabilitiesC = expensesC;
+  const currentRatio = currentLiabilitiesC ? (currentAssetsC / currentLiabilitiesC) : Infinity;
+
+  // Ticket Médio por Categoria
+  const salesByCategory = aggregateBy(scopedAccount.sales, "category", (sale) => saleTotalRevenue(sale));
+  const avgTicketByCategory = salesByCategory.map(cat => ({
+    category: cat.label,
+    avgTicket: cat.value / scopedAccount.sales.filter(s => s.category === cat.label).length || 0
+  }));
+
+  // Concentração de Receita (Top 3 itens / Total)
+  const top3Items = aggregateBy(scopedAccount.sales, "item", (sale) => saleTotalRevenue(sale)).slice(0, 3);
+  const top3ConcentrationPct = revenueC ? ((sum(top3Items.map(i => i.value)) / revenueC) * 100) : 0;
+
   return {
     revenueC,
     revenueBRL: cToBrl(revenueC),
@@ -1417,7 +1514,19 @@ function computeMetrics(account, scopedAccount = account) {
     markupPct,
     sellThroughPct,
     lowStockCount,
-    liveInventory
+    liveInventory,
+    // Métricas MBA
+    roiPct,
+    inventoryTurnover,
+    daysInventory,
+    breakEvenC,
+    opportunityCostMonthly,
+    opportunityCostDaily,
+    ebitdaC,
+    currentRatio,
+    avgTicketByCategory,
+    top3ConcentrationPct,
+    contributionMarginPct
   };
 }
 
